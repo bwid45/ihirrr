@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Undangan Pernikahan</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(to bottom right, #ffe5ec, #fffaf0);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: auto;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      margin-top: 60px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1 {
+      color: #c2185b;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .nama {
+      font-size: 1.8em;
+      color: #6a1b9a;
+      margin: 20px 0;
+      animation: fadeInUp 2s ease-in-out;
+    }
+
+    .tanggal {
+      font-size: 1.2em;
+      margin: 20px 0;
+      color: #333;
+    }
+
+    button {
+      background: #e91e63;
+      border: none;
+      padding: 12px 25px;
+      color: white;
+      font-size: 1em;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ad1457;
+      transform: scale(1.1);
+    }
+
+    .love {
+      font-size: 1.5em;
+      display: none;
+      margin-top: 20px;
+      color: red;
+      animation: pop 0.5s ease-in-out forwards;
+    }
+
+    /* Animasi */
+    @keyframes pop {
+      0% { transform: scale(0); }
+      100% { transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Bunga jatuh */
+    .flower {
+      position: fixed;
+      top: -50px;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💌 Undangan Pernikahan</h1>
+    <p class="nama">Bowo ❤️ Sinta</p>
+    <p class="tanggal">Minggu, 17 Agustus 2025<br>08:00 WIB<br>RokcDinner Hall</p>
+    <button onclick="tampilkanLove()">Kirim Doa 💖</button>
+    <div id="love" class="love">💞 Terima kasih atas doanya! 💞</div>
+  </div>
+
+  <!-- Musik background -->
+  <audio id="bg-music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Tampilkan pesan love
+    function tampilkanLove() {
+      document.getElementById("love").style.display = "block";
+    }
+
+    // Efek bunga jatuh
+    function createFlower() {
+      const flower = document.createElement("div");
+      flower.classList.add("flower");
+      flower.innerHTML = "🌸";
+      flower.style.left = Math.random() * window.innerWidth + "px";
+      flower.style.animationDuration = (Math.random() * 3 + 2) + "s"; 
+      document.body.appendChild(flower);
+
+      setTimeout(() => {
+        flower.remove();
+      }, 5000);
+    }
+
+    setInterval(createFlower, 500);
+  </script>
+</body>
+</html>
